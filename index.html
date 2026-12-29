@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Baby Cav 💗</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+
+  margin:0;
+
+  min-height:100vh;
+
+  background:#ffc6dc;
+
+  color:#9b315c;
+
+  font-family:"Trebuchet MS",sans-serif;
+
+  text-align:center;
+
+  overflow-x:hidden;
+
+}
+
+.page{
+
+  display:none;
+
+  min-height:100vh;
+
+  padding:30px 20px;
+
+  flex-direction:column;
+
+  align-items:center;
+
+  justify-content:center;
+
+  position:relative;
+
+  z-index:1;
+
+}
+
+.page.active{display:flex}
+
+h1{font-size:clamp(25px,6vw,36px)}
+
+p{font-size:19px;line-height:1.7}
+
+button{
+
+  background:#ff5d9e;
+
+  color:white;
+
+  border:0;
+
+  border-radius:25px;
+
+  padding:14px 23px;
+
+  font-size:17px;
+
+  margin:10px;
+
+  cursor:pointer;
+
+  box-shadow:0 5px 12px #c75b8580;
+
+}
+
+button:active{transform:scale(.95)}
+
+.envelope{font-size:85px;background:none;box-shadow:none}
+
+#hearts{
+
+  position:fixed;
+
+  inset:0;
+
+  pointer-events:none;
+
+  overflow:hidden;
+
+  z-index:0;
+
+}
+
+.heart{
+
+  position:absolute;
+
+  bottom:-30px;
+
+  animation:float 7s linear infinite;
+
+  opacity:.7;
+
+}
+
+@keyframes float{
+
+  to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+
+}
+
+.letter{
+
+  background:#fff0f6;
+
+  border-radius:22px;
+
+  padding:25px;
+
+  max-width:600px;
+
+  width:100%;
+
+  box-shadow:0 8px 25px #a33c6b30;
+
+}
+
+#letterText{white-space:pre-wrap;text-align:left}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<section class="page active" id="page1">
+
+  <button class="envelope" id="envelope" onclick="tapEnvelope()">💌</button>
+
+  <h1>A Secret Envelope<br>Just for You 💗</h1>
+
+  <p>Tap the envelope 1000 times to unlock your surprise!</p>
+
+  <h2 id="counter">0 / 1000</h2>
+
+</section>
+
+<section class="page" id="page2">
+
+  <h1>Will you be mine forever? 💗</h1>
+
+  <button onclick="yes()">YES 💕</button>
+
+  <button onclick="no()">NO 🙄</button>
+
+  <p id="noText"></p>
+
+</section>
+
+<section class="page" id="page3">
+
+  <h1>Happy New Year, My Love 💌</h1>
+
+  <div class="letter">
+
+    <p id="letterText"></p>
+
+  </div>
+
+  <button onclick="showPage(4)">Next 💗</button>
+
+</section>
+
+<section class="page" id="page4">
+
+  <h1>How Much Do I Love You? 💗</h1>
+
+  <h2 id="percent">100%</h2>
+
+  <div class="letter">
+
+    <p id="reason">you are the best boyfriend ever</p>
+
+  </div>
+
+  <button onclick="nextReason()">Give Me Another Reason ❤️</button>
+
+  <button onclick="showPage(5)">Next 💕</button>
+
+</section>
+
+<section class="page" id="page5">
+
+  <h1>happy new year, my love!! MWAAHHHHH🥹🩷</h1>
+
+  <p>i love you so much!</p>
+
+  <p>• from alli 🩷</p>
+
+</section>
+
+<script>
+
+let taps=0;
+
+function tapEnvelope(){
+
+  taps++;
+
+  document.getElementById("counter").textContent=taps+" / 1000";
+
+  if(taps>=1000){
+
+    document.getElementById("envelope").textContent="💝";
+
+    showPage(2);
+
+  }
+
+}
+
+function showPage(n){
+
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+
+  document.getElementById("page"+n).classList.add("active");
+
+}
+
+function yes(){
+
+  alert("YAYYYY I LOVE YOU SO MUCH!! 🩷");
+
+  showPage(3);
+
+}
+
+function no(){
+
+  document.getElementById("noText").textContent="wrong answer 😭 try again!!";
+
+}
+
+const reasons=[
+
+"you are the best boyfriend ever",
+
+"you make me the happiest girl ever",
+
+"i always got the biggest smile on whenever we talk",
+
+"you give me motivation by just you existing",
+
+"you make my whole day feel better",
+
+"youre caring, loving and sweet",
+
+"no words can express how much i love u okey"
+
+];
+
+let reasonIndex=0;
+
+let percent=100;
+
+function nextReason(){
+
+  reasonIndex=(reasonIndex+1)%reasons.length;
+
+  percent+=100;
+
+  document.getElementById("reason").textContent=reasons[reasonIndex];
+
+  document.getElementById("percent").textContent=percent+"%";
+
+}
+
+function createHeart(){
+
+  const heart=document.createElement("span");
+
+  heart.className="heart";
+
+  heart.textContent=["💗","💕","💖","💘","♡"][Math.floor(Math.random()*5)];
+
+  heart.style.left=Math.random()*100+"vw";
+
+  heart.style.fontSize=(18+Math.random()*25)+"px";
+
+  heart.style.animationDuration=(5+Math.random()*5)+"s";
+
+  document.getElementById("hearts").appendChild(heart);
+
+  setTimeout(()=>heart.remove(),10000);
+
+}
+
+setInterval(createHeart,400);
+
+// PUT YOUR FULL ORIGINAL LETTER BETWEEN THE BACKTICKS BELOW:
+
+const letter=`happy new year, my love, my baby, my prince, my future hubby, my sweet boy, and my one and only!! 🩷
+
+happy happy happy new year loveee!! its finally 2027 a new year to start a new life with someone i love which is uuuuu<3 i hope ur having a great time and i hope that this new year brings you so much happiness, filled with love. Yes i made another message for my sweet boy ofccc😍 im really happy that i get to be with such an amazing boyfriend ever and i hope this year gives us so many beautiful memories that we'll always remember xoxo
+
+ im surprised how you came into my life when i wasnt planning to find someone 😚 i never would have imagined that someone could become this special to me in such a short time, but im not complaining hehe! im grateful that i got to know u and that things turned out this way cuz i really thought i was only gonna be ur friend but i guessss nottt😙 getting to have u in my life is something i appreciate more than u probably know and i really hope you know how much i freaking love youuuuuuu!! if i could go back and do things all over again, id still want to get to know u cuz ur someone i want in my life.
+
+how many times will i keep saying how my heart feel so full with love and that u always make me so happy? LMAOO OKAY back to what i was sayinggg, even if the things you do make me smile so much (girl ur just jolly) and sometimes i catch myself smiling at my phone cuz of u, i love talking to u so so so so much (i miss ur voice baby), i love how u always listen to my random thoughts or yapping , i love how u dont judge me even if i keep laughing with the most unserious thing ever or like if theres nothing funny at all, and i love just spending time with you. i love how even when we dont have anything important to talk about u still choose to talk to me so thank u baby<3 i will never get tired of you, and i hope u know that okeyyy even if im stubborn uwu (omg BYE LOL), u make my ordinary days feel so much better, whenever im sad or not in the mood; u always have ways to lighten up my mood ^^
+
+i want u to know how much of a blessing u are when u came into my life, babyy. U are so important to me that ill burn the world for u (get the ref? LMAO) thank you for giving me your time when u can, your attention, your love, and thank u for always reassuring me, thank u for making me smile, thank u bc u notice even the smallest things i do (most dont), and also for being someone i look forward to talking to and for letting me be part of your life. thank u for choosing me and for loving me. i appreciate all that, every moment u spend with me, and every time u make me feel loved. you might not always notice it but you really do make me so happy, and im thankful for thatttttt! if ur still reading this type 67 later
+
+this new year, i hope you get so many reasons to be happy. i hope things go well for you this year because i know 2026 is mean 😡 (4 my experience ofc) i hope that you get to achieve the things you want and that ypu feel proud of yourself for everything you do. i hope you have more good days than bad ones, more moments that make you smile, and more reasons to believe in yourself. you deserve so much happiness, baby. you deserve everythingggg please be kinder to yourself this year, okay? i hope you never forget how much youre worth, even on the days when things feels difficult or when u dont feel your best. I will be here supporting u always, we will get through every difficulties in life together^^
+
+and if there are days when things dont go the way you want, i hope you know that you dont have to pretend or hide it to me okay? be vulnerable, be yourself to me. you can tell me when youre tired, when youre upset, when something is bothering you or when u just feel like talking about anything. i want you to feel comfortable with me, and i want to keep understanding you better as time goes by. i want to know about your happy days, your bad days, your random thoughts, your little interests, and even the things you think nobody would care about. i care, baby. i care because its you and i genuinely want to know more and more about you because i want to be the best for u, i wanna be with u forever 🥹
+
+i know im not perfect either, even if u keep saying that i am well no apparently im not perfect like u say cuz there are times when i can be difficult to understand, there are times when i wanna isolate myself from everyone, there are times when i just wanna disappear because life isnt so easy with me but im trying to change that, because i dont want u to think that im an avoidant person who will eventually leave. no i dont wanna be like that because this time im serious with this relationship, with us baby. but even if i can be cold i hope you know that my love for u is genuine oksy like 100% real feelings, i want to keep learning how to love you better, how to understand you more, and how to make you feel appreciated in all the little ways i can. i want to be the best girlfriend for uuu, i hope we can always be honest with each other(dont attack me, im always honest with u baby😭), talk about things when something bothers us, and be patient with one another. i dont expect everything to be perfect all the time. i know couples can argue or fight (BOI I HOPE NOT) i just want us to keep making each other happy, to keep growing together, and to always remember how much we mean to each otherrrrrruhhhh type 69 if u read this
+
+im really excited for all the things we still have ahead of us. more silly conversations, more laughs, more random moments, more late night talks, more days where we make each other smile for no reason, and so many more memories together. i really hope we get to meet in person someday because thats something i look forward to so muchhhhhh ughhh i just wanna hug u so bad😭😭 i wanna finally see you, spend time with you, and make memories with you, i hope this year brings us so many beautiful moments, and im really happy that i get to experience them with youuuu, im happy that i got to experience some of "my first" or "first time" with u or whatever u call it, lmao this is sounding like kimi ni todoke when i said that😭😭🙏
+
+i dont know exactly what this year has in store for us but i know im really happy that youre part of ittttt i hope we can understand each other more, and keep discovering all the little things about each other, i hope we continue choosing each other, making each other happy, and reminding each other how loved we are. i want so many more moments with you, baby, and i hope we get to experience so many wonderful things togetherrrr (give me kisses after reading this 🥰)
+
+happy new year again, my babyyyy!! 🩷 i hope this year treats you gently and gives you all the happiness your heart deserves. thank you for being such a special part of my life, for making me smile so much, and for making these past few months so meaningful to me. im so so so lucky to call you my boyfriend and for being ur girlfriend, and i hope u never forget how much i love u 😘 
+
+i love you so so so much, my baby. heres to our first new year together, to all the memories we're still gonna make, to all the little moments we’ll share, and to getting to love u more as time goes by. youre such a special person to me, and i hope i can make you feel just as loved and appreciated as you make me feel. i hope this year is full of beautiful things for both of us, and i cant wait to spend it loving you.
+
+happy new year, my love!! MWAAHHHHH🥹🩷
+
+i love you so much!
+
+• from alli 🩷`;
+
+document.getElementById("letterText").textContent=letter;
+
+</script>
+
+</body>
+
+</html>
